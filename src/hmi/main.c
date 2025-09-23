@@ -23,7 +23,7 @@ void app_main(void) {
     ESP_LOGI(TAG, "Boot LVGL v9…");
     lv_init();
 
-    // Démarrgite le timer de 'tick' LVGL
+    // Démarre le timer de 'tick' LVGL
     lvgl_tick_timer = xTimerCreate("lv_tick", pdMS_TO_TICKS(5), pdTRUE, NULL, lv_tick_cb);
     xTimerStart(lvgl_tick_timer, 0);
 
