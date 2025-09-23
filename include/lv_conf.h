@@ -9,7 +9,7 @@
 
 #define LV_FONT_MONTSERRAT_14 1
 
-/* Mémoire : tu peux ajuster selon la RAM disponible */
-#define LV_MEM_SIZE (32U * 1024U)
+/* Mémoire : selon la RAM disponible */
+#define LV_MEM_SIZE (256U * 1024U) /* 256 kB */
 
 #endif

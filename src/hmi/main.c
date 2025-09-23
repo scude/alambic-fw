@@ -2,6 +2,7 @@
 #include "freertos/task.h"
 #include "freertos/timers.h"
 #include "esp_log.h"
+#include "esp_heap_caps.h"
 #include "lvgl.h"
 #include "display.h"   // ton driver SSD1963 (display_init, display_set_backlight_percent)
 
@@ -11,11 +12,18 @@ static TimerHandle_t lvgl_tick_timer;
 // Timer périodique qui incrémente l’horloge interne de LVGL (tous les 5 ms)
 static void lv_tick_cb(TimerHandle_t) { lv_tick_inc(5); }
 
+
 void app_main(void) {
+
+    size_t psram_total = heap_caps_get_total_size(MALLOC_CAP_SPIRAM);
+    size_t psram_free  = heap_caps_get_free_size (MALLOC_CAP_SPIRAM);
+    ESP_LOGI("PSRAM", "Total=%u bytes, Free=%u bytes",
+             (unsigned)psram_total, (unsigned)psram_free);
+
     ESP_LOGI(TAG, "Boot LVGL v9…");
     lv_init();
 
-    // Démarre le timer de 'tick' LVGL
+    // Démarrgite le timer de 'tick' LVGL
     lvgl_tick_timer = xTimerCreate("lv_tick", pdMS_TO_TICKS(5), pdTRUE, NULL, lv_tick_cb);
     xTimerStart(lvgl_tick_timer, 0);
 
