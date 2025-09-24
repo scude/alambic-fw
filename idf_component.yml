@@ -1,0 +1,3 @@
+dependencies:
+  esp_lcd_ssd1963:
+    git: https://github.com/danmeuk/esp_lcd_ssd1963.git
